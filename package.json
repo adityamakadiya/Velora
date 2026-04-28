@@ -1,0 +1,21 @@
+{
+  "name": "velora",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "dev:web": "turbo dev --filter=@velora/web",
+    "dev:agents": "cd apps/agents && uvicorn main:app --reload --port 8000",
+    "db:generate": "turbo db:generate --filter=@velora/db",
+    "db:push": "turbo db:push --filter=@velora/db"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "prettier": "^3.5.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
