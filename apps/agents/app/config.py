@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     # Anthropic
     anthropic_api_key: str = ""
 
+    # Voyage AI (embeddings)
+    voyage_api_key: str = ""
+
     # Supabase
     database_url: str = "postgresql://localhost:5432/velora"
     supabase_url: str = ""

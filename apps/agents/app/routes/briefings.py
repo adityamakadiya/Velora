@@ -1,23 +1,29 @@
-"""CEO Briefing endpoints."""
+"""CEO Briefing endpoints — wired to orchestrator."""
 
 from uuid import UUID
 
 from fastapi import APIRouter
 
+from app.engine.orchestrator import Orchestrator
+
 router = APIRouter()
+orchestrator = Orchestrator()
 
 
 @router.get("/{company_id}/today")
 async def get_todays_briefing(company_id: UUID):
-    """Get today's CEO briefing."""
+    """Generate and return today's CEO briefing."""
+    briefing = await orchestrator.generate_briefing(company_id)
+    return briefing
+
+
+@router.get("/{company_id}/stats")
+async def get_agent_stats(company_id: UUID):
+    """Get task statistics for a company."""
+    counts = orchestrator.task_store.count(str(company_id))
+    calibration = orchestrator.calibrator.get_stats()
     return {
         "company_id": str(company_id),
-        "briefing": "Your AI team is being configured. Your first briefing will be ready soon.",
-        "decisions_pending": 0,
+        "task_counts": counts,
+        "calibration": calibration,
     }
-
-
-@router.get("/{company_id}/history")
-async def get_briefing_history(company_id: UUID, limit: int = 30):
-    """Get historical briefings."""
-    return {"company_id": str(company_id), "briefings": []}
