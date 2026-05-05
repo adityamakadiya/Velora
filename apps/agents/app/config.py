@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     # Voyage AI (embeddings)
     voyage_api_key: str = ""
 
+    # Serper (Google Search)
+    serper_api_key: str = ""
+
     # Supabase
     database_url: str = "postgresql://localhost:5432/velora"
     supabase_url: str = ""

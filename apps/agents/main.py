@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routes import agents, brain, briefings, decisions, health
+from app.routes import agents, brain, briefings, decisions, health, idea
 
 
 @asynccontextmanager
@@ -44,3 +44,4 @@ app.include_router(brain.router, prefix="/api/brain", tags=["brain"])
 app.include_router(agents.router, prefix="/api/agents", tags=["agents"])
 app.include_router(briefings.router, prefix="/api/briefings", tags=["briefings"])
 app.include_router(decisions.router, prefix="/api/decisions", tags=["decisions"])
+app.include_router(idea.router, prefix="/api/idea", tags=["idea-analyzer"])
